@@ -1,0 +1,9 @@
+Model,Kaynak,Test adedi,Accuracy,F1 (macro)
+MobileNetV2,Urban and Household Waste,121,0.6942,0.6467
+MobileNetV2,Calheta Waste Management Facility,26,0.8077,0.4375
+ResNet50,Urban and Household Waste,121,0.6942,0.6433
+ResNet50,Calheta Waste Management Facility,26,0.8462,0.4492
+VGG16,Urban and Household Waste,121,0.6612,0.6059
+VGG16,Calheta Waste Management Facility,26,0.8846,0.6132
+EfficientNetB0,Urban and Household Waste,121,0.7107,0.7065
+EfficientNetB0,Calheta Waste Management Facility,26,0.8846,0.6132

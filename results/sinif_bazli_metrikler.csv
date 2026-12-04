@@ -1,0 +1,21 @@
+Model,Sınıf,Precision,Recall,F1,Destek (test adedi)
+MobileNetV2,Cardboard,0.8947,0.7846,0.8361,65
+MobileNetV2,Glass,0.4,0.8571,0.5455,7
+MobileNetV2,Metal,0.45,0.6429,0.5294,14
+MobileNetV2,Paper,0.5714,0.8571,0.6857,14
+MobileNetV2,Plastic,0.7941,0.5745,0.6667,47
+ResNet50,Cardboard,0.8438,0.8308,0.8372,65
+ResNet50,Glass,0.625,0.7143,0.6667,7
+ResNet50,Metal,0.5,0.6429,0.5625,14
+ResNet50,Paper,0.4211,0.5714,0.4848,14
+ResNet50,Plastic,0.7895,0.6383,0.7059,47
+VGG16,Cardboard,0.8154,0.8154,0.8154,65
+VGG16,Glass,0.375,0.4286,0.4,7
+VGG16,Metal,0.5333,0.5714,0.5517,14
+VGG16,Paper,0.6875,0.7857,0.7333,14
+VGG16,Plastic,0.6512,0.5957,0.6222,47
+EfficientNetB0,Cardboard,0.8525,0.8,0.8254,65
+EfficientNetB0,Glass,0.875,1.0,0.9333,7
+EfficientNetB0,Metal,0.5,0.5714,0.5333,14
+EfficientNetB0,Paper,0.4762,0.7143,0.5714,14
+EfficientNetB0,Plastic,0.7805,0.6809,0.7273,47

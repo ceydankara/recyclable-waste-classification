@@ -1,0 +1,2 @@
+asama,model,deney_sayisi,cihaz,egitim_suresi_sn,ort_cpu_%,max_cpu_%,peak_ram_MB,ort_gpu_kullanimi_%,ort_gpu_guc_W,gpu_enerji_Wh
+veri artırma + hiperparametre araması,EfficientNetB0,13,Tesla T4,1063.4,66.5,100.0,8955.5,16.3,39.3,11.61

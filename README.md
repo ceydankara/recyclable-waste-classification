@@ -35,6 +35,63 @@ Proje, ekipteki görev dağılımına göre üç notebook'a ayrılmıştır. Sı
 Bütün modeller aynı `split.csv` dosyasını kullanır. Test seti yalnızca `03` notebook'unda, en sonda bir kez kullanılır;
 model ve ayar seçimleri doğrulama setine göre yapılır.
 
+## Sonuçlar
+
+Test seti: 147 görüntü. Eğitim Google Colab'da **Tesla T4 GPU** ile yapılmıştır. Bütün tablo ve grafikler [`results/`](results/) klasöründedir.
+
+| Model | Accuracy | Precision (macro) | Recall (macro) | **F1 (macro)** | Hata | Parametre | Dosya |
+|---|---|---|---|---|---|---|---|
+| **EfficientNetB0** | **0.741** | **0.697** | **0.753** | **0.718** | 38 | 4.1 M | 29 MB |
+| MobileNetV2 | 0.714 | 0.622 | 0.743 | 0.653 | 42 | 2.3 M | 10 MB |
+| ResNet50 | 0.721 | 0.636 | 0.680 | 0.651 | 41 | 23.6 M | 211 MB |
+| VGG16 | 0.701 | 0.612 | 0.639 | 0.625 | 44 | 14.7 M | 116 MB |
+
+![Model karşılaştırması](results/model_karsilastirma.png)
+
+**Öne çıkanlar**
+- **EfficientNetB0** hem en başarılı hem de en küçük ikinci modeldir. Büyük modeller (ResNet50, VGG16) bu küçük veri setinde avantaj sağlamamıştır.
+- Modeller arasındaki fark küçüktür: en iyi ile en kötü model arasında 6 test görüntüsü fark vardır. 147 görüntülük bir testte bu fark kesin bir üstünlük göstermez.
+- **MobileNetV2**, ResNet50 ile aynı başarıyı 10 kat daha küçük bir modelle yakalar; mobil kullanım için uygundur (`.tflite` çıktısı).
+- Doğrulama başarısı (~%77–78) ile test başarısı (~%74) birbirine yakındır; sonuçlar tutarlıdır.
+
+### Hata analizi
+
+![Karışıklık matrisleri](results/confusion_matrix_tum_modeller_yuzde.png)
+
+- **Plastic** en çok karıştırılan sınıftır. Recall %57–68 arasındadır; en sık Cardboard'a (4 modelde toplam 26 hata) ve Metal'e (21 hata) karışır. Olası nedenler: baskılı ambalajlar ve parlak yüzeyler.
+- **Metal** en düşük F1'a sahip sınıftır (~0.53–0.56); ezilmiş kutu ve şişelerin şekil benzerliği nedeniyle Plastic'e karışır.
+- **Cardboard → Paper** karışması (19 hata) aynı malzemeden (lifli kağıt) kaynaklanır.
+- **Glass** sınıfında testte yalnızca 7 görüntü vardır; bu sınıfın skorları (EfficientNetB0'da 7/7, VGG16'da 3/7) istatistiksel olarak güvenilir değildir.
+- **Güven skoru:** EfficientNetB0'ın 0.6'dan düşük güvenle yaptığı tahminlerde doğruluk %46, 0.6 ve üzerinde %80'dir. Uygulamada düşük güvenli tahminler için "emin değilim" cevabı verilebilir.
+
+### Eğitim eğrileri
+
+![Eğitim eğrileri](results/egitim_egrileri_tum_modeller.png)
+
+- **EfficientNetB0** en düzgün eğitilen modeldir; doğrulama başarısı ~0.78'de sabitlenir.
+- **ResNet50**'de fine-tuning sonrası eğitim doğruluğu 0.92'ye çıkarken doğrulama 0.77'de kalır (aşırı öğrenme başlangıcı).
+- **VGG16** son epoch'ta hâlâ iyileşmektedir; daha uzun eğitimden fayda görebilir.
+- **MobileNetV2**'de fine-tuning sonucu iyileştirmemiştir.
+
+### Hesaplama ve enerji kullanımı (Tesla T4)
+
+| Aşama | Süre | Ort. GPU gücü | Ort. GPU kullanımı | GPU enerjisi |
+|---|---|---|---|---|
+| Veri artırma + hiperparametre araması (13 deney, EfficientNetB0) | 17.7 dk | 39 W | %16 | 11.6 Wh |
+| MobileNetV2 eğitimi | 1.2 dk | 46 W | %38 | 0.9 Wh |
+| ResNet50 eğitimi | 2.0 dk | 44 W | %28 | 1.5 Wh |
+| VGG16 eğitimi | 2.4 dk | 61 W | %70 | 2.4 Wh |
+| EfficientNetB0 eğitimi | 2.3 dk | 40 W | %15 | 1.5 Wh |
+| **Toplam** | **~26 dk** | | | **~18 Wh (0.018 kWh)** |
+
+- Hesaplamanın yaklaşık **%70'i deneylere** (en iyi ayarları bulmaya) harcanmıştır.
+- Veri seti küçük olduğu için GPU büyük ölçüde boşta kalmıştır (VGG16 dışında kullanım %15–38).
+- Enerji değerleri yalnızca GPU'yu kapsar; işlemci, RAM ve soğutma dahil değildir.
+
+> Not: `results/` klasöründeki tablolarda yer alan **çıkarım süreleri (ms/görüntü) güvenilir değildir**. Bu süreler,
+> modelin ilk çalıştırmadaki hazırlık süresini de içerir. Ölçüm `03` notebook'unda düzeltilmiştir; doğru değerler
+> notebook yeniden çalıştırılınca elde edilir.
+
 ## Çalıştırma
 
 ### Google Colab (önerilen)
@@ -50,6 +107,8 @@ Veri setini notebook'ların yanına `Recyclable Waste Image Dataset/` klasörü 
 Çıktılar `waste_project/` klasörüne yazılır. Ortam (Colab ya da yerel) otomatik algılanır.
 
 ## Çıktılar
+
+Notebook'lar çalışınca aşağıdaki dosyaları üretir. Eğitilmiş modeller boyutları nedeniyle bu depoya eklenmemiştir.
 
 | Klasör | İçerik |
 |---|---|

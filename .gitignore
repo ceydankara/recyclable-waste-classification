@@ -1,0 +1,18 @@
+# Veri seti (büyük; Mendeley Data'dan indirilir)
+Recyclable Waste Image Dataset/
+*.zip
+
+# Notebook çıktıları: modeller, grafikler, tablolar
+waste_project/
+*.keras
+*.h5
+*.tflite
+
+# Python / Jupyter
+__pycache__/
+.ipynb_checkpoints/
+
+# Sistem
+desktop.ini
+Thumbs.db
+.DS_Store

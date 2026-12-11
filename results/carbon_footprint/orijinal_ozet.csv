@@ -1,0 +1,2 @@
+toplam_gpu_Wh,toplam_gpu_kWh,toplam_kgCO2e_varsayimsal,faktor,faktor_url,uyari
+17.95,0.01795,0.008451,"Ember Yearly Electricity Data, Türkiye, 2024 (via Interva, retrieved 2026-11-28)",https://interva.co/country/turkiye/ember-carbon-intensity,"Colab Tesla T4'ün Türkiye elektrik şebekesinden beslendiği iddia edilmez. Katsayı yalnızca konum bilinmediği için etiketlenen varsayımsal senaryodur. CPU, RAM ve soğutma ölçülmemiştir."

@@ -1,8 +1,10 @@
 tensorflow>=2.15
 numpy
 pandas
+jinja2
 matplotlib
 scikit-learn
+scipy
 pillow
 psutil
 tabulate

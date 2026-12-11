@@ -1,0 +1,6 @@
+asama,model,cihaz,gpu_enerji_Wh,gpu_enerji_kWh,senaryo,faktor_gCO2e_per_kWh,faktor_yili,kgCO2e_varsayimsal,olculen_kapsam
+final_egitim,EfficientNetB0,Tesla T4,1.52,0.00152,varsayimsal_turkiye_sebekesi,470.788,2024,0.0007155977600000001,yalnizca_GPU
+final_egitim,MobileNetV2,Tesla T4,0.92,0.00092,varsayimsal_turkiye_sebekesi,470.788,2024,0.00043312496,yalnizca_GPU
+final_egitim,ResNet50,Tesla T4,1.48,0.00148,varsayimsal_turkiye_sebekesi,470.788,2024,0.0006967662399999999,yalnizca_GPU
+final_egitim,VGG16,Tesla T4,2.42,0.00242,varsayimsal_turkiye_sebekesi,470.788,2024,0.00113930696,yalnizca_GPU
+veri artırma + hiperparametre araması,EfficientNetB0,Tesla T4,11.61,0.011609999999999999,varsayimsal_turkiye_sebekesi,470.788,2024,0.00546584868,yalnizca_GPU

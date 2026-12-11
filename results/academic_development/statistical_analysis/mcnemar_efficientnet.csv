@@ -1,0 +1,4 @@
+model_a,model_b,a_yanlis_b_dogru,a_dogru_b_yanlis,uyumsuz,tam_p,anlamli_0_05
+EfficientNetB0,MobileNetV2,17,21,38,0.6271025701571489,False
+EfficientNetB0,ResNet50,13,16,29,0.711071103811264,False
+EfficientNetB0,VGG16,13,19,32,0.37708558747544885,False

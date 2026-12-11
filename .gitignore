@@ -12,6 +12,12 @@ waste_project/
 __pycache__/
 .ipynb_checkpoints/
 
+# Yeniden üretilen ara bellek ve model ağırlıkları
+results/cross_validation/cache/
+results/**/*.npy
+results/**/*.keras
+_extract/
+
 # Sistem
 desktop.ini
 Thumbs.db

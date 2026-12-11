@@ -1,0 +1,33 @@
+{
+  "samples_head": [
+    {
+      "t_s": 0.0,
+      "power_W": 5.11,
+      "util_pct": 36.0,
+      "memory_MiB": 116.0,
+      "ok": true
+    },
+    {
+      "t_s": 2.1,
+      "power_W": 4.96,
+      "util_pct": 35.0,
+      "memory_MiB": 111.0,
+      "ok": true
+    },
+    {
+      "t_s": 4.21,
+      "power_W": 5.01,
+      "util_pct": 36.0,
+      "memory_MiB": 113.0,
+      "ok": true
+    }
+  ],
+  "summary": {
+    "gpu_samples": 2334,
+    "gpu_power_mean_W": 6.49,
+    "gpu_power_max_W": 14.01,
+    "gpu_util_mean_pct": 30.79,
+    "gpu_memory_max_MiB": 238.0
+  },
+  "n_samples": 2335
+}

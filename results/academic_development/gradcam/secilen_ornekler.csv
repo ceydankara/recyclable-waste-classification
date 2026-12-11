@@ -1,0 +1,14 @@
+file,rel_path,true,pred,confidence,correct
+01_dogru_Cardboard_tahmin_Cardboard.png,Recyclable Waste Image Dataset/Recyclable Waste Image Dataset/Author-Collected Waste/Calheta Waste Management Facility/Cardboard/CWMF_Cardboard  (100).jpg,Cardboard,Cardboard,0.9999,True
+02_dogru_Glass_tahmin_Glass.png,Recyclable Waste Image Dataset/Recyclable Waste Image Dataset/Author-Collected Waste/Urban and Household Waste/Glass/UHW_Glass (20).jpg,Glass,Glass,0.9676,True
+03_dogru_Metal_tahmin_Metal.png,Recyclable Waste Image Dataset/Recyclable Waste Image Dataset/Author-Collected Waste/Urban and Household Waste/Metal/UHW_Metal (10).jpg,Metal,Metal,0.9971,True
+04_dogru_Paper_tahmin_Paper.png,Recyclable Waste Image Dataset/Recyclable Waste Image Dataset/Author-Collected Waste/Urban and Household Waste/Paper/UHW_Paper  (60).jpg,Paper,Paper,0.9906,True
+05_dogru_Plastic_tahmin_Plastic.png,Recyclable Waste Image Dataset/Recyclable Waste Image Dataset/Author-Collected Waste/Calheta Waste Management Facility/Plastic/CWMF_Cardboard (29).jpg,Plastic,Plastic,0.9997,True
+06_yanlis_Plastic_tahmin_Paper.png,Recyclable Waste Image Dataset/Recyclable Waste Image Dataset/Author-Collected Waste/Urban and Household Waste/Plastic/UHW_Plastic (10).jpg,Plastic,Paper,0.9518,False
+07_yanlis_Metal_tahmin_Plastic.png,Recyclable Waste Image Dataset/Recyclable Waste Image Dataset/Author-Collected Waste/Calheta Waste Management Facility/Metal/CWMF_Metal (1).jpg,Metal,Plastic,0.9236,False
+08_yanlis_Cardboard_tahmin_Metal.png,Recyclable Waste Image Dataset/Recyclable Waste Image Dataset/Author-Collected Waste/Calheta Waste Management Facility/Cardboard/CWMF_Cardboard  (91).jpg,Cardboard,Metal,0.922,False
+09_yanlis_Plastic_tahmin_Metal.png,Recyclable Waste Image Dataset/Recyclable Waste Image Dataset/Author-Collected Waste/Urban and Household Waste/Plastic/UHW_Plastic (18).jpg,Plastic,Metal,0.8994,False
+10_yanlis_Cardboard_tahmin_Paper.png,Recyclable Waste Image Dataset/Recyclable Waste Image Dataset/Author-Collected Waste/Urban and Household Waste/Cardboard/UHW_Cardboard  (13).jpg,Cardboard,Paper,0.8864,False
+11_yanlis_Paper_tahmin_Plastic.png,Recyclable Waste Image Dataset/Recyclable Waste Image Dataset/Author-Collected Waste/Urban and Household Waste/Paper/UHW_Paper  (81).jpg,Paper,Plastic,0.8806,False
+12_yanlis_Paper_tahmin_Cardboard.png,Recyclable Waste Image Dataset/Recyclable Waste Image Dataset/Author-Collected Waste/Urban and Household Waste/Paper/UHW_Paper  (74).jpg,Paper,Cardboard,0.7655,False
+13_yanlis_Metal_tahmin_Plastic.png,Recyclable Waste Image Dataset/Recyclable Waste Image Dataset/Author-Collected Waste/Urban and Household Waste/Metal/UHW_Metal (45).jpg,Metal,Plastic,0.7407,False

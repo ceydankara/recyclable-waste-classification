@@ -1,0 +1,4 @@
+a_wrong_b_correct,a_correct_b_wrong,discordant,exact_pvalue,model_a,model_b
+17,21,38,0.6271025701571489,EfficientNetB0,MobileNetV2
+13,16,29,0.711071103811264,EfficientNetB0,ResNet50
+13,19,32,0.37708558747544885,EfficientNetB0,VGG16

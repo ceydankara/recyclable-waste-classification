@@ -1,0 +1,6 @@
+,Cardboard,Glass,Metal,Paper,Plastic
+Cardboard,49,0,7,8,9
+Glass,1,5,2,0,0
+Metal,0,0,8,2,5
+Paper,4,0,1,9,3
+Plastic,6,1,5,1,40

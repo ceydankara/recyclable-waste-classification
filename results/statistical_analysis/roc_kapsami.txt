@@ -1,0 +1,1 @@
+Out-of-fold ROC henüz üretilmedi: 5-fold olasılık dosyaları eksik. Orijinal test tahminlerinde yalnızca kazanan sınıfın güven skoru vardır; bu skorla multiclass ROC-AUC hesaplanmadı.

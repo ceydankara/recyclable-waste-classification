@@ -1,0 +1,2 @@
+accuracy,macro_precision,macro_recall,macro_f1,weighted_f1,not
+0.7278911564625851,0.6870992841581076,0.7263783025485153,0.6999768871895108,0.7366981136378878,yeniden_egitim_yayinlanan_skorun_yerine_gecmez

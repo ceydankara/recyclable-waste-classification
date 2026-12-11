@@ -1,0 +1,5 @@
+model,train_seconds,not
+EfficientNetB0,547.1,Duvar saati. GPU enerjisi bu kosuda olculmediyse Wh yazilmaz.
+MobileNetV2,866.9,Duvar saati. GPU enerjisi bu kosuda olculmediyse Wh yazilmaz.
+ResNet50,794.1,Duvar saati. GPU enerjisi bu kosuda olculmediyse Wh yazilmaz.
+VGG16,1665.3,Duvar saati. GPU enerjisi bu kosuda olculmediyse Wh yazilmaz.

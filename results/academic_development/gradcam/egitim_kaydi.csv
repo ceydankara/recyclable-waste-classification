@@ -1,0 +1,2 @@
+train_seconds,epochs_head,epochs_finetune
+124.0,15,10

@@ -1,0 +1,5 @@
+model,split,roc_auc_macro_ovr,roc_auc_weighted_ovr
+MobileNetV2,gelistirme_out_of_fold,0.9105876965395467,0.9016718324943869
+ResNet50,gelistirme_out_of_fold,0.9265216293242544,0.9168751728296194
+VGG16,gelistirme_out_of_fold,0.9041095070117343,0.8950230684183943
+EfficientNetB0,gelistirme_out_of_fold,0.9486058404514773,0.9402544487978663

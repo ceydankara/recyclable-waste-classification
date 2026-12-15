@@ -48,7 +48,7 @@ Temizlik, notebook 01 ile aynı kuralları kullanır: okunamayan dosya, kısa ke
 
 Kilitli test, `results/test_tahminleri.csv` içindeki 147 yoldur. Sınıf destekleri yayınlanan sınıflandırma raporuyla aynıdır: Cardboard 65, Plastic 47, Metal 14, Paper 14, Glass 7. Geliştirme kümesi 830 görüntüdür: Cardboard 364, Plastic 266, Paper 82, Metal 76, Glass 42.
 
-Orijinal `split.csv` depoda yoktur. Bu yüzden 830 görüntünün 683/147 eğitim-doğrulama kesiti, SVM ve Grad-CAM için seed 42 ile yeniden üretilmiştir. Bu kesitin Colab doğrulama listesiyle aynı olduğu iddia edilmez. Test listesi aynıdır. Çapraz doğrulama bu 683/147 kesiti kullanmaz; 830 görüntüyü kendi içinde beş parçaya böler.
+Orijinal `split.csv` yerelde `waste_project/split.csv` olarak vardır, ancak `.gitignore` nedeniyle git deposuna girmez. SVM ve Grad-CAM için 830 görüntünün 683/147 eğitim-doğrulama kesiti seed 42 ile yeniden üretilmiştir (`holdout_dev_split.csv`). Bu kesit orijinalden farklıdır: eğitimde 560/683, doğrulamada yalnız 27/147 görüntü ortaktır. Test listesi aynıdır. Çapraz doğrulama bu 683/147 kesiti kullanmaz; 830 görüntüyü kendi içinde beş parçaya böler.
 
 ## 6. Ön işleme
 
@@ -90,10 +90,12 @@ Tarifler bilinçli olarak birleştirilmemiştir.
 | Artırma | Yatay ve dikey çevirme, 0,1 döndürme, 0,1 zoom, 0,1 kontrast | Kapalı. Arama bunu seçti |
 | Açılan son katman | 30 | ResNet50 ve EfficientNetB0: 30. VGG16: 4 |
 | Fine-tuning'de BN | Notebook 01 BN'yi ayrıca dondurmaz | BN katmanları dondurulur |
-| Aşama 2 kötüleşirse | Aşama 1 ağırlığı geri yüklenmez | Doğrulama kaybı kötüleşirse aşama 1 ağırlığı geri yüklenir |
+| Aşama 2 kötüleşirse | Ayrı geri yükleme yok; ancak iki aşama aynı ModelCheckpoint dosyasını kullandığı ve aşama 2 doğrulama doğruluğunu geçemediği için kaydedilen model fiilen aşama 1 modelidir (kayıtlı modelin gövdesi ImageNet ağırlığıyla birebir aynı). Notebook 01'de kod düzeltildi; kayıtlı sonuçlar eski koşudandır | Doğrulama kaybı kötüleşirse aşama 1 ağırlığı geri yüklenir |
 | Üst sınır | 15 + 10 epoch | 15 + 10 epoch |
 
-Notebook 02'deki arama sekiz rastgele kombinasyon ve beş artırma ayarıdır; tam ızgara değildir. Seçilen ayar doğrulama macro F1'e göredir: öğrenme hızı 0,001, batch 16, dropout 0,5, sabır 3, artırma kapalı. Bu arama yalnız EfficientNetB0 ile yapılmış, sonra ResNet50 ve VGG16'ya aynen uygulanmıştır. Mobilenet bu aramanın dışındadır.
+Notebook 02'deki arama sekiz rastgele kombinasyon ve beş artırma ayarıdır; tam ızgara değildir. Seçilen ayar doğrulama macro F1'e göredir: öğrenme hızı 0,001, batch 16, dropout 0,5, sabır 3, artırma kapalı. Bu arama yalnız EfficientNetB0 ile yapılmış, sonra ResNet50 ve VGG16'ya aynen uygulanmıştır. MobileNetV2 bu aramanın dışındadır. Arama denemeleri 12 epoch ile sınırlıdır ve sekizi de 12. epoch'a ulaşmıştır; sabır değeri aramada fiilen sınanmamıştır. Seçimde enerji kullanılmamıştır.
+
+MobileNetV2 notu: test edilen ve `.tflite`'a çevrilen MobileNetV2, ince ayar görmemiş birinci aşama modelidir. Bu yüzden MobileNetV2'nin test skoru ince ayarlı bir ağın skoru olarak okunmamalıdır.
 
 Çapraz doğrulamada her fold ImageNet ağırlığından başlar. Önceki fold'un ağırlığı taşınmaz. Artırma varsa yalnız eğitim adımında etkindir. Sınıf ağırlığı yalnız o fold'un eğitim etiketlerinden, `balanced` kuralıyla hesaplanır.
 
@@ -174,30 +176,74 @@ Hiçbir p değeri 0,05'in altında değildir. EfficientNetB0'ın daha yüksek no
 
 ### 13.3 Çapraz doğrulama, SVM ve Grad-CAM
 
-Bu üç blok, ilgili CSV dosyaları yazıldığında aynı başlık altında sayısal olarak tamamlanır. Test kümesi fold skorlarına ve C aramasına dahil edilmez.
+Test kümesi fold skorlarına ve C aramasına dahil edilmez.
+
+Tabakalı 5-fold, 830 geliştirme görüntüsü (`results/academic_development/cross_validation/`), macro F1 ortalama ± standart sapma:
+
+| Model | 5-fold macro F1 |
+|---|---:|
+| EfficientNetB0 | 0,746 ± 0,028 |
+| ResNet50 | 0,685 ± 0,048 |
+| MobileNetV2 | 0,647 ± 0,035 |
+| VGG16 | 0,627 ± 0,041 |
+
+`results/cross_validation/` altındaki ayrı betik koşusu ortalamada 0,746 / 0,672 / 0,660 / 0,605 verir; sıralamanın başı ve sonu aynıdır, ResNet50 ile MobileNetV2'nin ortası iki koşu arasında yakındır.
+
+Doğrusal SVM, dondurulmuş havuzlama vektörü, kilitli test (C doğrulamada seçildi):
+
+| Gövde | Test accuracy | Test macro F1 |
+|---|---:|---:|
+| EfficientNetB0 | 0,796 | 0,752 |
+| ResNet50 | 0,803 | 0,745 |
+| VGG16 | 0,728 | 0,653 |
+| MobileNetV2 | 0,694 | 0,604 |
+
+Dondurulmuş EfficientNetB0 ve ResNet50 vektörleri SVM ile ince ayarlı CNN'lerden yüksek skor verir. SVM test tahminleri sonradan, kayıtlı C ve özelliklerle yeniden oturtularak kaydedildi (`svm/svm_test_tahminleri.csv`; metrikler birebir aynı). Aynı 147 test görüntüsünde SVM ile ince ayarlı CNN arasındaki eşleştirilmiş McNemar p değerleri: EfficientNetB0 0,169 (17/9), ResNet50 0,050 (22/10), VGG16 0,557, MobileNetV2 0,749. Hiçbiri 0,05'in altında değildir; ResNet50 sınırdadır.
+
+Grad-CAM, yeniden eğitilmiş bir EfficientNetB0 üzerinde nitel olarak gösterilir; sayısal sonuç üretmez.
+
+Sınırlılık: MD5 yalnız birebir kopyayı yakalar. pHash ve özellik benzerliğiyle yapılan kontrolde aynı nesnenin farklı açıdan çekilmiş en az 7 fotoğraf çifti hem testte hem geliştirmede bulunmuştur. Test skorları bu yüzden bir miktar iyimser olabilir. Ayrım kilitli olduğu için değiştirilmemiştir.
 
 ## 14. Karbon
 
 Orijinal ölçüm yalnız GPU enerjisidir. Toplam 17,95 Wh = 0,01795 kWh. Parça dökümü `results/egitim_suresi_ve_gpu.csv` ve `results/deney_kaynak_kullanimi.csv` dosyalarındadır: hiperparametre araması 11,61 Wh, VGG16 2,42 Wh, EfficientNetB0 final 1,52 Wh, ResNet50 1,48 Wh, MobileNetV2 0,92 Wh. CPU, RAM ve soğutma ölçülmemiştir ve eklenmemiştir.
 
-Emisyon senaryosu varsayımsaldır. Katsayı, Ember yıllık elektrik verisinde Türkiye elektrik üretimi karbon yoğunluğunun 2024 değeri olan 470,788 gCO₂e/kWh'dir (Interva aktarımı, erişim 28 Kasım 2026; birincil dizin Ember). Bu, Türkiye resmi raporlama katsayısı diye sunulmaz. Colab Tesla T4'ün Türkiye şebekesinden beslendiği iddia edilmez. Google veri merkezinin konumu bu depoda kayıtlı değildir.
+Emisyon senaryosu varsayımsaldır. Katsayı, Ember aylık elektrik verisinde Türkiye toplam üretiminin Ocak–Ekim 2026 üretim ağırlıklı karbon yoğunluğudur: 111,759 MtCO₂e / 302,289 TWh = 369,709 gCO₂e/kWh. Dosya `release_generation_monthly_global.csv`, erişim 13 Aralık 2026. Ember yıllık serisinde kapanmış bir 2026 katsayısı yoktur; Kasım ve Aralık bu dosyada yer almaz, bu yüzden değer tam yıl değildir. Türkiye resmi raporlama katsayısı diye sunulmaz. Colab Tesla T4'ün Türkiye şebekesinden beslendiği iddia edilmez. Google veri merkezinin konumu bu depoda kayıtlı değildir.
 
-Varsayımsal hesap: kg CO₂e = kWh × 470,788 / 1000.
+Varsayımsal hesap: kg CO₂e = kWh × 369,709 / 1000.
 
 | Aşama | Wh | kg CO₂e (varsayım) |
 |---|---:|---:|
-| Arama (EfficientNetB0, 13 deney) | 11,61 | 0,00547 |
-| VGG16 final | 2,42 | 0,00114 |
-| EfficientNetB0 final | 1,52 | 0,00072 |
-| ResNet50 final | 1,48 | 0,00070 |
-| MobileNetV2 final | 0,92 | 0,00043 |
-| Toplam | 17,95 | 0,00845 |
+| Arama (EfficientNetB0, 13 deney) | 11,61 | 0,00429 |
+| VGG16 final | 2,42 | 0,00089 |
+| EfficientNetB0 final | 1,52 | 0,00056 |
+| ResNet50 final | 1,48 | 0,00055 |
+| MobileNetV2 final | 0,92 | 0,00034 |
+| Toplam | 17,95 | 0,00664 |
 
 Yeni çapraz doğrulama CPU'da koştuğu için bu tabloya eklenmez. Ayrı süre kaydı `results/cross_validation/` altındadır. GPU eğitim enerjisi bu yeni koşular için ölçülemez; ölçülmüş gibi yazılmaz.
 
 CodeCarbon kullanılmamıştır. Mevcut GPU güç × süre hesabı, ölçtüğü sınır (yalnızca GPU, veri merkezi konumundan bağımsız joule) içinde yeterlidir. Eksik olan, işlemci ve soğutmanın ölçülmemesi ile elektriğin karbon katsayısının konumunun bilinmemesidir. Bunlar katsayı uydurarak kapatılmamıştır.
 
-## 15. Sonuç ve sonraki iş
+## 15. Model seçimi: başarı ve karbon
+
+Seçilen model EfficientNetB0'dır. Seçim test skoruna bakılarak yapılmamıştır; test yalnız raporlama içindir.
+
+| Model | Doğrulama macro F1 | 5-fold macro F1 | Test macro F1 | Final GPU Wh | kg CO₂e | Dosya |
+|---|---:|---:|---:|---:|---:|---:|
+| EfficientNetB0 | 0,729 | 0,746 ± 0,028 | 0,718 | 1,52 | 0,00056 | 29 MB |
+| ResNet50 | 0,678 | 0,685 ± 0,048 | 0,651 | 1,48 | 0,00055 | 211 MB |
+| MobileNetV2 | 0,572 | 0,647 ± 0,035 | 0,653 | 0,92 | 0,00034 | 10 MB |
+| VGG16 | 0,688 | 0,627 ± 0,041 | 0,625 | 2,42 | 0,00089 | 116 MB |
+
+1. Doğrulamada ve test dışındaki 5-fold'da en yüksek ve en kararlı skor EfficientNetB0'dadır.
+2. Enerji maliyeti ek bir yük getirmez: ResNet50 ile neredeyse aynıdır, VGG16'dan %37 azdır. MobileNetV2'ye göre fazlası 0,60 Wh ≈ 0,22 g CO₂e'dir.
+3. VGG16 hem en çok enerjiyi harcamış hem en düşük skoru almıştır. ResNet50 aynı enerjiyle daha düşük skor ve en büyük dosyayı verir.
+4. MobileNetV2 en düşük enerjiyle 10 MB `.tflite` çıktısı verir; telefonda çalışacak sürüm gerekiyorsa tercih edilir. Test edilen sürümü ince ayarsızdır.
+5. Toplam enerjinin %65'i (11,61 / 17,95 Wh) hiperparametre aramasındadır. Modeller arası final eğitim farkı 1,5 Wh'i geçmez. Karbon bu ölçekte birincil değil, başarıda farkı kesin olmayan modeller arasında ikinci ölçüttür.
+6. Testte EfficientNetB0'ın üstünlüğü istatistiksel olarak anlamlı değildir (McNemar p 0,38–0,71, bootstrap aralıkları örtüşür). Seçim, doğrulama ve 5-fold'un aynı yönü göstermesine dayanır.
+
+## 16. Sonuç ve sonraki iş
 
 Küçük ve dengesiz bir saha kümesinde dört aktarım ağının test farkı, nokta tahmininde EfficientNetB0 lehinedir ve istatistiksel olarak kapanmamıştır. Glass ve Metal destekleri düşüktür. Artırma, seçilmiş üçlü tarifte kapalıdır; bu, aramanın küçük doğrulama kümesine uymasının sonucu olabilir ve artırılmış bir tarifin daha kötü genelleyeceği anlamına gelmez. MobileNetV2 ayrı bir tarifle eğitildiği için dört ağın farkı yalnız mimariye ait değildir.
 
@@ -211,7 +257,7 @@ Sonraki iş, iç içe doğrulama, olasılık vektörleri saklanmış tek bir hol
 - Deng, J., Dong, W., Socher, R., Li, L.-J., Li, K., & Fei-Fei, L. (2009). ImageNet: A large-scale hierarchical image database. In *CVPR*.
 - Dietterich, T. G. (1998). Approximate statistical tests for comparing supervised classification learning algorithms. *Neural Computation, 10*(7), 1895–1923.
 - Efron, B. (1979). Bootstrap methods: Another look at the jackknife. *The Annals of Statistics, 7*(1), 1–26.
-- Ember. Yearly electricity data. Türkiye generation carbon intensity, 2024: 470.788 gCO₂e/kWh. Aktarım: https://interva.co/country/turkiye/ember-carbon-intensity (erişim 28 Kasım 2026).
+- Ember. Monthly electricity data. Türkiye, total generation, January–October 2026, generation-weighted intensity 369.709 gCO₂e/kWh (111.759 MtCO₂e / 302.289 TWh). https://files.ember-energy.org/public-downloads/generation/outputs/release_generation_monthly_global.csv (erişim 13 Aralık 2026). Tam yıl değildir.
 - Fotovvatikhah, F., Ahmedy, I., Noor, R. M., & Munir, M. U. (2025). A systematic review of AI-based techniques for automated waste classification. *Sensors, 25*(10), 3181. https://doi.org/10.3390/s25103181
 - He, H., & Garcia, E. A. (2009). Learning from imbalanced data. *IEEE Transactions on Knowledge and Data Engineering, 21*(9), 1263–1284.
 - He, K., Zhang, X., Ren, S., & Sun, J. (2016). Deep residual learning for image recognition. In *CVPR*.

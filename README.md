@@ -31,10 +31,12 @@ Proje, ekipteki görev dağılımına göre üç notebook'a ayrılmıştır. Sı
 | [`01_veri_hazirlama_ve_mobilenetv2.ipynb`](01_veri_hazirlama_ve_mobilenetv2.ipynb) | Proje mimarisi, veri mühendisliği, temel model | Sınıf dağılımı, bozuk/tekrarlanan görüntü temizliği, %70/15/15 ayırma (`split.csv`), 224×224 + 0–1 normalizasyon pipeline'ı, **MobileNetV2** (mobil için `.tflite` çıktısı) |
 | [`02_mimariler_ve_hiperparametre.ipynb`](02_mimariler_ve_hiperparametre.ipynb) | Derin öğrenme mimarileri ve hiperparametre optimizasyonu | **ResNet50, VGG16, EfficientNetB0**; veri artırma açık/kapalı kıyaslaması; learning rate, batch size, dropout ve Early Stopping için hiperparametre araması; eğitim eğrileri |
 | [`03_degerlendirme_ve_hata_analizi.ipynb`](03_degerlendirme_ve_hata_analizi.ipynb) | Model değerlendirme, hata analizi, görselleştirme | Test seti metrikleri, karışıklık matrisleri, sınıf bazlı Precision/Recall/F1, en çok karışan sınıf çiftleri, güven analizi, eğitim süresi ve GPU/CPU kullanımı, rapor paketi |
-| [`04_akademik_gelistirmeler_ve_karsilastirmali_analiz.ipynb`](04_akademik_gelistirmeler_ve_karsilastirmali_analiz.ipynb) | Ek doğrulama ve karşılaştırma | Kilitli testi ayırır. Yeni çıktılar `results/academic_development/` altına yazılır. Uzun eğitim `RUN_LONG_EXPERIMENTS = True` olmadan başlamaz |
+| [`04_akademik_gelistirmeler_ve_karsilastirmali_analiz.ipynb`](04_akademik_gelistirmeler_ve_karsilastirmali_analiz.ipynb) | Ek doğrulama ve karşılaştırma | Kilitli testi ayırır. Yeni çıktılar `results/academic_development/` altına yazılır. Uzun eğitim `RUN_LONG_EXPERIMENTS = True` olmadan başlamaz (varsayılan `False`; sonuçlar diskte kayıtlı) |
+| [`05_arayuz.ipynb`](05_arayuz.ipynb) | Web arayüzü (Gradio, tarayıcıda ayrı sekmede açılır) | Fotoğraf yükleyip **Analiz Et** ile modelin tahminini görme; güven eşiği altında "emin değil" uyarısı, dört modeli yan yana karşılaştırma, test setinden hazır örnekler, atığın atılacağı kutu önerisi. Eğitim yapmaz, kayıtlı `.keras` modellerini kullanır |
 
-Bütün modeller aynı `split.csv` dosyasını kullanır. Test seti yalnızca `03` notebook'unda, en sonda bir kez kullanılır;
-model ve ayar seçimleri doğrulama setine göre yapılır.
+Bütün modeller aynı `split.csv` dosyasını kullanır. Test seti hiçbir seçime girmez: model, hiperparametre, erken durdurma ve SVM'in C değeri doğrulama setine göre seçilir.
+Test yalnız raporlama için okunur (01'de MobileNetV2, 03'te dört model, 04'te SVM, bootstrap ve McNemar).
+`split.csv` (`waste_project/`) git'e girmez; notebook 01 bu dosya varsa yeniden bölmez, olduğu gibi kullanır.
 
 ## Sonuçlar
 

@@ -14,13 +14,23 @@ import pandas as pd
 
 RESULTS = Path(__file__).resolve().parents[2] / "results"
 
-# Ember yearly electricity data, Türkiye generation carbon intensity for 2024.
-# Republished figure 470.788 gCO2e/kWh, Interva retrieval 2026-11-28, from
-# Ember's public yearly file. This is not a Turkish government reporting factor.
-FACTOR_G_PER_KWH = 470.788
-FACTOR_YEAR = 2024
-FACTOR_SOURCE = "Ember Yearly Electricity Data, Türkiye, 2024 (via Interva, retrieved 2026-11-28)"
-FACTOR_URL = "https://interva.co/country/turkiye/ember-carbon-intensity"
+# Ember Monthly Electricity Data, Türkiye, "Total generation" rows.
+# January–October 2026 is the latest stretch in the file retrieved 2026-12-13
+# (host Last-Modified 2026-12-01). Ember's yearly series has no closed 2026
+# figure. Intensity is generation-weighted, not a mean of monthly intensities:
+# 111.759 MtCO2e / 302.289 TWh = 369.709 gCO2e/kWh.
+# This is not a Turkish government reporting factor, and it is not a full year.
+FACTOR_G_PER_KWH = 369.709
+FACTOR_YEAR = 2026
+FACTOR_PERIOD = "2026-01..2026-10"
+FACTOR_SOURCE = (
+    "Ember Monthly Electricity Data, Türkiye total generation, "
+    "Jan-Oct 2026, generation-weighted (retrieved 2026-12-13)"
+)
+FACTOR_URL = (
+    "https://files.ember-energy.org/public-downloads/generation/outputs/"
+    "release_generation_monthly_global.csv"
+)
 
 
 def kg_from_wh(wh: float) -> float:
@@ -45,6 +55,7 @@ def main():
                 "senaryo": "varsayimsal_turkiye_sebekesi",
                 "faktor_gCO2e_per_kWh": FACTOR_G_PER_KWH,
                 "faktor_yili": FACTOR_YEAR,
+                "faktor_donemi": FACTOR_PERIOD,
                 "kgCO2e_varsayimsal": kg_from_wh(wh),
                 "olculen_kapsam": "yalnizca_GPU",
             }
@@ -61,6 +72,7 @@ def main():
                 "senaryo": "varsayimsal_turkiye_sebekesi",
                 "faktor_gCO2e_per_kWh": FACTOR_G_PER_KWH,
                 "faktor_yili": FACTOR_YEAR,
+                "faktor_donemi": FACTOR_PERIOD,
                 "kgCO2e_varsayimsal": kg_from_wh(wh),
                 "olculen_kapsam": "yalnizca_GPU",
             }
@@ -74,7 +86,9 @@ def main():
         "toplam_kgCO2e_varsayimsal": round(kg_from_wh(total_wh), 6),
         "faktor": FACTOR_SOURCE,
         "faktor_url": FACTOR_URL,
+        "faktor_donemi": FACTOR_PERIOD,
         "uyari": (
+            "Katsayı Ocak-Ekim 2026 üretim ağırlıklıdır; Kasım ve Aralık bu dosyada yoktur, tam yıl değildir. "
             "Colab Tesla T4'ün Türkiye elektrik şebekesinden beslendiği iddia edilmez. "
             "Katsayı yalnızca konum bilinmediği için etiketlenen varsayımsal senaryodur. "
             "CPU, RAM ve soğutma ölçülmemiştir."

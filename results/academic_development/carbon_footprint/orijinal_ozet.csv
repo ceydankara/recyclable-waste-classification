@@ -1,2 +1,2 @@
 toplam_Wh,toplam_kgCO2e_varsayimsal,faktor_g_per_kWh,faktor_yili,kaynak,uyari
-17.95,0.008451,470.788,2024,"Ember Yearly Electricity Data, Turkiye 2024, Interva aktarimi 2026-11-28","Colab'in Turkiye sebekesi kullandigi iddia edilmez. CPU, RAM ve sogutma olculmemistir."
+17.95,0.006636,369.709,2026-01_2026-10,"Ember Monthly Electricity Data, Turkiye Total generation, 2026-01..2026-10, erisim 2026-12-13","Tam yil degil. Colab'in Turkiye sebekesi kullandigi iddia edilmez. CPU, RAM ve sogutma olculmemistir."
